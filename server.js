@@ -1,0 +1,29 @@
+// username: shivrajhulbatte_db_user
+// password: LzQOugGQDWHD4sif
+
+const express = require('express');
+const mongoose = require('mongoose');
+const cookieParser = require('cookie-parser');
+const cors = require('cors');
+
+mongoose.connect('mongodb+srv://shivrajhulbatte_db_user:LzQOugGQDWHD4sif@e-commerce-2025.vxmmusr.mongodb.net/')
+    .then(() => {
+        console.log('Database connection successful');
+    }).catch(error => {
+        console.log('Database connection failed', error);
+    });
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+app.use(cors({
+    origin: 'http://localhost:5173/',
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'Cache-Control', 'Expires', 'Pragma'],
+    credentials: true
+}));
+
+app.use(cookieParser());
+app.use(express.json());
+
+app.listen(PORT, () => console.log(`Server is now running on PORT: ${PORT}`));
