@@ -1,11 +1,17 @@
 const bcrypt = require('bcryptjs');
 const User = require('../../models/User');
-
+const jwt = require('jsonwebtoken');
 //register
 const registerUser = async (req, res) => {
     const { email, userName, password } = req.body;
 
     try {
+        const checkUser = await User.findOne({ email })
+        if (checkUser) return res.json({
+            success: false,
+            message: 'User with this email already exists, try login'
+        })
+
         const hashedPassword = await bcrypt.hash(password, 12);
         const newUser = new User({ userName, email, password: hashedPassword });
 
@@ -25,10 +31,41 @@ const registerUser = async (req, res) => {
 }
 
 //login
-const login = async (req, res) => {
+const loginUser = async (req, res) => {
     const { email, password } = req.body;
     try {
+        const checkUser = await User.findOne({ email });
+        if (!checkUser) {
+            return res.json({
+                success: false,
+                message: "User with this email does not exist. Please signup first"
+            })
+        }
 
+        const checkPasswordMatch = await bcrypt.compare(password, checkUser.password);
+
+        if (!checkPasswordMatch) {
+            return res.json({
+                success: false,
+                message: "Incorrect password, please try again!"
+            });
+        }
+
+        const token = jwt.sign({
+            id: checkUser._id,
+            role: checkUser.role,
+            email: checkUser.email
+        }, 'CLIENT_SECRET_KEY', { expiresIn: '60m' })
+
+        res.cookie('token', token, { httpOnly: true, secure: false }).json({
+            success: true,
+            message: 'Login Successful',
+            user: {
+                email: checkUser.email,
+                role: checkUser.role,
+                id: checkUser._id
+            }
+        })
     } catch (error) {
         console.log("failed to login", error);
         res.status(500).json({
@@ -43,4 +80,4 @@ const login = async (req, res) => {
 
 //logout
 
-module.exports = { registerUser }
+module.exports = { registerUser, loginUser }
