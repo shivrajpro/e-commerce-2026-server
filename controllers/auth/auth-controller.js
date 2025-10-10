@@ -76,8 +76,33 @@ const loginUser = async (req, res) => {
 }
 
 //auth middleware
+const authMiddleware = (req, res, next) => {
+    const token = req.cookies.token;
+    if (!token) {
+        return res.status(401).json({
+            success: false,
+            message: "Unauthorised User!"
+        })
+    }
 
+    try {
+        const decodedToken = jwt.verify(token, 'CLIENT_SECRET_KEY');
+        req.user = decodedToken;
+        next();
+    } catch (error) {
+        return res.status(401).json({
+            success: false,
+            message: "Unauthorised User!"
+        })
+    }
+}
 
 //logout
+const logoutUser = (req, res) => {
+    res.clearCookie('token').json({
+        success: true,
+        message: "Logged out successfully!"
+    })
+}
 
-module.exports = { registerUser, loginUser }
+module.exports = { registerUser, loginUser, logoutUser, authMiddleware }
