@@ -79,8 +79,8 @@ const updateProduct = async (req, res) => {
         theProduct.description = description || theProduct.description;
         theProduct.brand = brand || theProduct.brand;
         theProduct.category = category || theProduct.category;
-        theProduct.price = price || theProduct.price;
-        theProduct.salePrice = salePrice || theProduct.salePrice;
+        theProduct.price = !price ? 0 : price || theProduct.price;
+        theProduct.salePrice = !salePrice ? 0 : salePrice || theProduct.salePrice;
         theProduct.totalStock = totalStock || theProduct.totalStock;
 
         await theProduct.save();
