@@ -1,0 +1,5 @@
+While adding a feature in backend, follow below steps:
+1. Create a model
+2. Create respective controller
+3. Create Routes
+4. Configure routes in server.js
