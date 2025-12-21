@@ -10,6 +10,8 @@ const adminProductsRouter = require('./routes/admin/product-routes');
 const shopProductsRouter = require('./routes/shop/products-routes');
 const shopAddressRouter = require("./routes/shop/address-routes");
 const shopCartRouter = require("./routes/shop/cart-routes");
+const shopOrderRouter = require("./routes/shop/order-routes");
+
 const commonFeatureRouter = require("./routes/common/feature-routes");
 
 mongoose.connect('mongodb+srv://shivrajhulbatte_db_user:LzQOugGQDWHD4sif@e-commerce-2025.vxmmusr.mongodb.net/')
@@ -36,6 +38,7 @@ app.use('/api/admin/products', adminProductsRouter);
 app.use('/api/shop/products', shopProductsRouter);
 app.use("/api/shop/cart", shopCartRouter);
 app.use("/api/shop/address", shopAddressRouter);
+app.use("/api/shop/order", shopOrderRouter);
 app.use("/api/common/feature", commonFeatureRouter);
 
 app.listen(PORT, () => console.log(`Server is now running on PORT: ${PORT}`));
